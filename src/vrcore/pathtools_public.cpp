@@ -76,19 +76,25 @@ std::string Path_GetExecutablePath()
 std::string Path_GetExecutableName()
 {
 	std::string sExeFilename = Path_StripExtension( Path_StripDirectory( Path_GetExecutablePath() ) );
-#if defined( ANDROID )
+#if defined( LINUX ) || defined( ANDROID )
 	// We determine the App ID by looking at `/proc/self/cmdline`, as Zygote changes our process name to match.
-	FILE *pCmdlineFile = fopen( "/proc/self/cmdline", "r" );
-	if ( pCmdlineFile != NULL )
+	// We do this on Linux as well because games launched under Proton get wine-preloader for /proc/self/exe.
+	FILE *f = fopen( "/proc/self/cmdline", "rb" );
+	if ( f )
 	{
-		// Google Play says the maximum allowable length is 150 characters
-		char rgchAndroidAppID[ 151 ] = { 0 };
-		fgets( rgchAndroidAppID, sizeof( rgchAndroidAppID ), pCmdlineFile );
-		fclose( pCmdlineFile );
-		if ( rgchAndroidAppID[ 0 ] != '\0' )
+		char buf[ 256 ];
+		size_t n = fread( buf, 1, sizeof( buf ), f );
+		if ( n )
 		{
-			sExeFilename = rgchAndroidAppID;
+			const void *pNul = memchr( buf, '\0', n );
+			std::string sArg0( buf, pNul ? ( const char * )pNul - buf : n );
+#if defined( ANDROID )
+			sExeFilename = sArg0; // No need to strip on Android (com.foo.bar).
+#else
+			sExeFilename = Path_StripExtension( Path_StripDirectory( Path_FixSlashes( sArg0 ) ) );
+#endif
 		}
+		fclose( f );
 	}
 #endif
 	return sExeFilename;
@@ -976,6 +982,23 @@ bool Path_UnlinkFile( const std::string &strFilename )
 
 
 // -----------------------------------------------------------------------------------------------------
+// Purpose: atomically rename/mode a single file
+// -----------------------------------------------------------------------------------------------------
+bool Path_RenameFile( const std::string &strOriginalFilename, const std::string &strNewFilename )
+{
+#if defined( _WIN32 )
+	std::wstring wsOriginalFilename = UTF8to16( strOriginalFilename.c_str() );
+	std::wstring wsNewFilename = UTF8to16( strNewFilename.c_str() );
+	return ::ReplaceFileW( wsNewFilename.c_str(), wsOriginalFilename.c_str(), nullptr, 0, 0, 0 );
+#elif defined( POSIX )
+	return rename( strOriginalFilename.c_str(), strNewFilename.c_str() ) == 0;
+#else
+#error Do not know how to write atomic file
+#endif
+}
+
+
+// -----------------------------------------------------------------------------------------------------
 // Limits the set of characters that are allowed in filenames
 // -----------------------------------------------------------------------------------------------------
 std::string Path_SanitizeFilename( const std::string& sFilename )
@@ -1027,7 +1050,6 @@ std::string Path_SanitizeFilename( const std::string& sFilename )
 
 	return sFixed;
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: deletes a directory and any contents, including subdirectories.
@@ -1090,4 +1112,3 @@ bool Path_DeleteDirectory( const std::string &sDirectoryPath, bool bDeleteSubdir
 	return false;
 #endif
 }
-

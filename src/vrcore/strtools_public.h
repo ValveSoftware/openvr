@@ -37,6 +37,9 @@ bool RepairUTF8( const std::string & sInputUtf8, std::string & sOutputUtf8 );
 /** Trims trailing CR, LF, Tab, and Space characters */
 std::string TrimTrailingWhitespace( const std::string& in );
 
+/** Trims trailing CR, LF, Tab, and Space characters, and leading Space characters */
+std::string TrimWhitespace( const std::string &in );
+
 /** safely copy a string into a buffer */
 void strcpy_safe( char *pchBuffer, size_t unBufferSizeBytes, const char *pchSource );
 template< size_t bufferSize >
@@ -120,6 +123,9 @@ std::string Uint64ToString( uint64_t ulValue );
 
 /** returns a uint64_t from a string */
 uint64_t StringToUint64( const std::string & sValue );
+
+/** returns an int64_t from a string */
+int64_t StringToInt64( const std::string & sValue );
 
 //-----------------------------------------------------------------------------
 // Purpose: Encodes a string (or binary data) from URL encoding format, see rfc1738 section 2.2.  

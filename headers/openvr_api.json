@@ -167,6 +167,8 @@
 	,{"name": "Prop_Reserved_1058","value": "1058"}
 	,{"name": "Prop_Reserved_1059","value": "1059"}
 	,{"name": "Prop_Reserved_1060","value": "1060"}
+	,{"name": "Prop_Reserved_1061","value": "1061"}
+	,{"name": "Prop_Reserved_1062","value": "1062"}
 	,{"name": "Prop_ReportsTimeSinceVSync_Bool","value": "2000"}
 	,{"name": "Prop_SecondsFromVsyncToPhotons_Float","value": "2001"}
 	,{"name": "Prop_DisplayFrequency_Float","value": "2002"}
@@ -261,6 +263,7 @@
 	,{"name": "Prop_ForceSystemLayerUseAppPoses_Bool","value": "2096"}
 	,{"name": "Prop_DashboardLinkSupport_Int32","value": "2097"}
 	,{"name": "Prop_DisplayMinUIAnalogGain_Float","value": "2098"}
+	,{"name": "Prop_Hmd_BlankOnFramerateChange_Bool","value": "2099"}
 	,{"name": "Prop_IpdUIRangeMinMeters_Float","value": "2100"}
 	,{"name": "Prop_IpdUIRangeMaxMeters_Float","value": "2101"}
 	,{"name": "Prop_Hmd_SupportsHDCP14LegacyCompat_Bool","value": "2102"}
@@ -278,6 +281,12 @@
 	,{"name": "Prop_Hmd_AllowSupersampleFiltering_Bool","value": "2115"}
 	,{"name": "Prop_Hmd_AllowsClientToControlTextureIndex","value": "2116"}
 	,{"name": "Prop_Reserved_2117","value": "2117"}
+	,{"name": "Prop_Hmd_RecommendedResolutionPixelsSteps_Int32","value": "2118"}
+	,{"name": "Prop_Reserved_2119","value": "2119"}
+	,{"name": "Prop_Hmd_AppPreferencesSectionName_String","value": "2120"}
+	,{"name": "Prop_Hmd_RecommendedResolutionIsPerApp_Bool","value": "2121"}
+	,{"name": "Prop_Hmd_CameraSettingsModel_Int32","value": "2122"}
+	,{"name": "Prop_Hmd_MaxRefreshRateForAppRenderModels_Float","value": "2123"}
 	,{"name": "Prop_DriverRequestedMuraCorrectionMode_Int32","value": "2200"}
 	,{"name": "Prop_DriverRequestedMuraFeather_InnerLeft_Int32","value": "2201"}
 	,{"name": "Prop_DriverRequestedMuraFeather_InnerRight_Int32","value": "2202"}
@@ -299,6 +308,8 @@
 	,{"name": "Prop_Audio_DriverRecordingMute_Bool","value": "2309"}
 	,{"name": "Prop_Audio_PipewirePlaybackNode_Int32","value": "2400"}
 	,{"name": "Prop_Audio_PipewireRecordingNode_Int32","value": "2401"}
+	,{"name": "Prop_Hmd_ForceRoomViewOutsideChaperone_Bool","value": "2500"}
+	,{"name": "Prop_Hmd_AllowHeadCenterOffset_Bool","value": "2501"}
 	,{"name": "Prop_AttachedDeviceId_String","value": "3000"}
 	,{"name": "Prop_SupportedButtons_Uint64","value": "3001"}
 	,{"name": "Prop_Axis0Type_Int32","value": "3002"}
@@ -307,6 +318,7 @@
 	,{"name": "Prop_Axis3Type_Int32","value": "3005"}
 	,{"name": "Prop_Axis4Type_Int32","value": "3006"}
 	,{"name": "Prop_ControllerRoleHint_Int32","value": "3007"}
+	,{"name": "Prop_Reserved_3008","value": "3008"}
 	,{"name": "Prop_FieldOfViewLeftDegrees_Float","value": "4000"}
 	,{"name": "Prop_FieldOfViewRightDegrees_Float","value": "4001"}
 	,{"name": "Prop_FieldOfViewTopDegrees_Float","value": "4002"}
@@ -342,6 +354,7 @@
 	,{"name": "Prop_SupportsXrEyeGazeInteraction_Bool","value": "6009"}
 	,{"name": "Prop_DeviceHasNoIMU_Bool","value": "6010"}
 	,{"name": "Prop_UseAdvancedPrediction_Bool","value": "6011"}
+	,{"name": "Prop_Reserved_6012","value": "6012"}
 	,{"name": "Prop_ControllerType_String","value": "7000"}
 	,{"name": "Prop_ControllerHandSelectionPriority_Int32","value": "7002"}
 	,{"name": "Prop_VendorSpecific_Reserved_Start","value": "10000"}
@@ -377,6 +390,10 @@
 	,{"name": "HmdTrackingStyle_OutsideInCameras","value": "2"}
 	,{"name": "HmdTrackingStyle_InsideOutCameras","value": "3"}
 ]}
+,	{"enumname": "vr::ECameraSettingsModel","values": [ 
+	{"name": "ECameraSettingsModel_Default","value": "0"}
+	,{"name": "ECameraSettingsModel_SteamFrame","value": "1"}
+]}
 ,	{"enumname": "vr::EVRSubmitFlags","values": [ 
 	{"name": "Submit_Default","value": "0"}
 	,{"name": "Submit_LensDistortionAlreadyApplied","value": "1"}
@@ -384,6 +401,7 @@
 	,{"name": "Submit_Reserved","value": "4"}
 	,{"name": "Submit_TextureWithPose","value": "8"}
 	,{"name": "Submit_TextureWithDepth","value": "16"}
+	,{"name": "Submit_TextureWithPoseAndDepth","value": "24"}
 	,{"name": "Submit_FrameDiscontinuity","value": "32"}
 	,{"name": "Submit_VulkanTextureWithArrayData","value": "64"}
 	,{"name": "Submit_GlArrayTexture","value": "128"}
@@ -394,6 +412,8 @@
 	,{"name": "Submit_Reserved4","value": "131072"}
 	,{"name": "Submit_Reserved5","value": "262144"}
 	,{"name": "Submit_Reserved6","value": "524288"}
+	,{"name": "Submit_Reserved7","value": "1048576"}
+	,{"name": "Submit_Reserved8","value": "2097152"}
 ]}
 ,	{"enumname": "vr::EVRState","values": [ 
 	{"name": "VRState_Undefined","value": "-1"}
@@ -432,19 +452,19 @@
 	,{"name": "VREvent_MouseMove","value": "300"}
 	,{"name": "VREvent_MouseButtonDown","value": "301"}
 	,{"name": "VREvent_MouseButtonUp","value": "302"}
-	,{"name": "VREvent_FocusEnter","value": "303"}
-	,{"name": "VREvent_FocusLeave","value": "304"}
+	,{"name": "VREvent_MouseEnter","value": "303"}
+	,{"name": "VREvent_MouseLeave","value": "304"}
 	,{"name": "VREvent_ScrollDiscrete","value": "305"}
 	,{"name": "VREvent_TouchPadMove","value": "306"}
-	,{"name": "VREvent_OverlayFocusChanged","value": "307"}
+	,{"name": "VREvent_OverlayMouseFocusChanged","value": "307"}
 	,{"name": "VREvent_ReloadOverlays","value": "308"}
 	,{"name": "VREvent_ScrollSmooth","value": "309"}
 	,{"name": "VREvent_LockMousePosition","value": "310"}
 	,{"name": "VREvent_UnlockMousePosition","value": "311"}
-	,{"name": "VREvent_InputFocusCaptured","value": "400"}
-	,{"name": "VREvent_InputFocusReleased","value": "401"}
+	,{"name": "VREvent_VRInputFocusCaptured_DEPRECATED","value": "400"}
+	,{"name": "VREvent_VRInputFocusReleased_DEPRECATED","value": "401"}
 	,{"name": "VREvent_SceneApplicationChanged","value": "404"}
-	,{"name": "VREvent_InputFocusChanged","value": "406"}
+	,{"name": "VREvent_VRInputFocusChanged","value": "406"}
 	,{"name": "VREvent_SceneApplicationUsingWrongGraphicsAdapter","value": "408"}
 	,{"name": "VREvent_ActionBindingReloaded","value": "409"}
 	,{"name": "VREvent_HideRenderModels","value": "410"}
@@ -461,13 +481,10 @@
 	,{"name": "VREvent_ImageLoaded","value": "508"}
 	,{"name": "VREvent_ShowKeyboard","value": "509"}
 	,{"name": "VREvent_HideKeyboard","value": "510"}
-	,{"name": "VREvent_OverlayGamepadFocusGained","value": "511"}
-	,{"name": "VREvent_OverlayGamepadFocusLost","value": "512"}
 	,{"name": "VREvent_OverlaySharedTextureChanged","value": "513"}
 	,{"name": "VREvent_ScreenshotTriggered","value": "516"}
 	,{"name": "VREvent_ImageFailed","value": "517"}
 	,{"name": "VREvent_DashboardOverlayCreated","value": "518"}
-	,{"name": "VREvent_SwitchGamepadFocus","value": "519"}
 	,{"name": "VREvent_RequestScreenshot","value": "520"}
 	,{"name": "VREvent_ScreenshotTaken","value": "521"}
 	,{"name": "VREvent_ScreenshotFailed","value": "522"}
@@ -486,17 +503,16 @@
 	,{"name": "VREvent_DashboardThumbChanged","value": "535"}
 	,{"name": "VREvent_DesktopMightBeVisible","value": "536"}
 	,{"name": "VREvent_DesktopMightBeHidden","value": "537"}
-	,{"name": "VREvent_MutualSteamCapabilitiesChanged","value": "538"}
+	,{"name": "VREvent_CapabilitiesChanged","value": "538"}
 	,{"name": "VREvent_OverlayCreated","value": "539"}
 	,{"name": "VREvent_OverlayDestroyed","value": "540"}
 	,{"name": "VREvent_OverlayNameChanged","value": "544"}
 	,{"name": "VREvent_TrackingRecordingStarted","value": "541"}
 	,{"name": "VREvent_TrackingRecordingStopped","value": "542"}
 	,{"name": "VREvent_SetTrackingRecordingPath","value": "543"}
-	,{"name": "VREvent_Reserved_0560","value": "560"}
-	,{"name": "VREvent_Reserved_0561","value": "561"}
 	,{"name": "VREvent_Reserved_0562","value": "562"}
 	,{"name": "VREvent_Reserved_0563","value": "563"}
+	,{"name": "VREvent_Reserved_0564","value": "564"}
 	,{"name": "VREvent_Notification_Shown","value": "600"}
 	,{"name": "VREvent_Notification_Hidden","value": "601"}
 	,{"name": "VREvent_Notification_BeginInteraction","value": "602"}
@@ -508,6 +524,7 @@
 	,{"name": "VREvent_RestartRequested","value": "705"}
 	,{"name": "VREvent_InvalidateSwapTextureSets","value": "706"}
 	,{"name": "VREvent_RequestDisconnectWirelessHMD","value": "707"}
+	,{"name": "VREvent_ReloadShaders","value": "708"}
 	,{"name": "VREvent_ChaperoneDataHasChanged","value": "800"}
 	,{"name": "VREvent_ChaperoneUniverseHasChanged","value": "801"}
 	,{"name": "VREvent_ChaperoneTempDataHasChanged","value": "802"}
@@ -523,7 +540,12 @@
 	,{"name": "VREvent_Reserved_0812","value": "812"}
 	,{"name": "VREvent_Reserved_0813","value": "813"}
 	,{"name": "VREvent_Reserved_0814","value": "814"}
+	,{"name": "VREvent_Reserved_0815","value": "815"}
+	,{"name": "VREvent_Reserved_0816","value": "816"}
 	,{"name": "VREvent_AudioSettingsHaveChanged","value": "820"}
+	,{"name": "VREvent_Reserved_0825","value": "825"}
+	,{"name": "VREvent_Reserved_0830","value": "830"}
+	,{"name": "VREvent_Reserved_0831","value": "831"}
 	,{"name": "VREvent_BackgroundSettingHasChanged","value": "850"}
 	,{"name": "VREvent_CameraSettingsHaveChanged","value": "851"}
 	,{"name": "VREvent_ReprojectionSettingHasChanged","value": "852"}
@@ -548,6 +570,7 @@
 	,{"name": "VREvent_OtherSectionSettingChanged","value": "871"}
 	,{"name": "VREvent_AnyDriverSettingsChanged","value": "872"}
 	,{"name": "VREvent_Reserved_0873","value": "873"}
+	,{"name": "VREvent_Reserved_0874","value": "874"}
 	,{"name": "VREvent_StatusUpdate","value": "900"}
 	,{"name": "VREvent_WebInterface_InstallDriverCompleted","value": "950"}
 	,{"name": "VREvent_MCImageUpdated","value": "1000"}
@@ -573,6 +596,7 @@
 	,{"name": "VREvent_Compositor_DisplayModeNotSupported","value": "1418"}
 	,{"name": "VREvent_Compositor_StageOverrideReady","value": "1419"}
 	,{"name": "VREvent_Compositor_RequestDisconnectReconnect","value": "1420"}
+	,{"name": "VREvent_Compositor_StageOverrideCleared","value": "1421"}
 	,{"name": "VREvent_TrackedCamera_StartVideoStream","value": "1500"}
 	,{"name": "VREvent_TrackedCamera_StopVideoStream","value": "1501"}
 	,{"name": "VREvent_TrackedCamera_PauseVideoStream","value": "1502"}
@@ -774,7 +798,14 @@
 	,{"name": "VRApplication_OpenXROverlay","value": "11"}
 	,{"name": "VRApplication_Prism","value": "12"}
 	,{"name": "VRApplication_RoomView","value": "13"}
-	,{"name": "VRApplication_Max","value": "14"}
+	,{"name": "VRApplication_RuntimeInformation","value": "14"}
+	,{"name": "VRApplication_Max","value": "15"}
+]}
+,	{"enumname": "vr::EVRPlatformFamily","values": [ 
+	{"name": "VRPlatform_Unknown","value": "0"}
+	,{"name": "VRPlatform_Windows","value": "1"}
+	,{"name": "VRPlatform_Linux","value": "2"}
+	,{"name": "VRPlatform_Android","value": "3"}
 ]}
 ,	{"enumname": "vr::EVRFirmwareError","values": [ 
 	{"name": "VRFirmwareError_None","value": "0"}
@@ -873,6 +904,7 @@
 	,{"name": "VRInitError_Init_VRDashboardPathFailure","value": "167"}
 	,{"name": "VRInitError_Init_InstallationTooOld","value": "168"}
 	,{"name": "VRInitError_Init_ClientVersionAlreadyProvided","value": "169"}
+	,{"name": "VRInitError_Init_NotAvailableToRuntimeInformationApps","value": "171"}
 	,{"name": "VRInitError_Driver_Failed","value": "200"}
 	,{"name": "VRInitError_Driver_Unknown","value": "201"}
 	,{"name": "VRInitError_Driver_HmdUnknown","value": "202"}
@@ -888,6 +920,7 @@
 	,{"name": "VRInitError_Driver_HmdDisplayNotFoundLaptop","value": "213"}
 	,{"name": "VRInitError_Driver_PeerDriverNotInstalled","value": "214"}
 	,{"name": "VRInitError_Driver_WirelessHmdNotConnected","value": "215"}
+	,{"name": "VRInitError_Driver_WirelessHmdNotConnectedAndNoSteam","value": "216"}
 	,{"name": "VRInitError_IPC_ServerInitFailed","value": "300"}
 	,{"name": "VRInitError_IPC_ConnectFailed","value": "301"}
 	,{"name": "VRInitError_IPC_SharedStateInitFailed","value": "302"}
@@ -1022,6 +1055,8 @@
 	,{"name": "VRInitError_VendorSpecific_VRLink_OutdatedDriverMESA","value": "1200"}
 	,{"name": "VRInitError_VendorSpecific_VRLink_OutdatedDriverNVIDIA","value": "1201"}
 	,{"name": "VRInitError_VendorSpecific_VRLink_NoVideoSupport","value": "1202"}
+	,{"name": "VRInitError_VendorSpecific_VRLink_NoAdapterFound","value": "1203"}
+	,{"name": "VRInitError_VendorSpecific_VRLink_NoEncoderSupport","value": "1204"}
 	,{"name": "VRInitError_Steam_SteamInstallationNotFound","value": "2000"}
 	,{"name": "VRInitError_LastError","value": "2001"}
 ]}
@@ -1145,6 +1180,7 @@
 	,{"name": "VRApplicationProperty_WantsCompositorPauseInStandby_Bool","value": "64"}
 	,{"name": "VRApplicationProperty_IsHidden_Bool","value": "65"}
 	,{"name": "VRApplicationProperty_LastLaunchTime_Uint64","value": "70"}
+	,{"name": "VRApplicationProperty_PlatformFamily_Uint64","value": "71"}
 ]}
 ,	{"enumname": "vr::EVRSceneApplicationState","values": [ 
 	{"name": "EVRSceneApplicationState_None","value": "0"}
@@ -1215,6 +1251,7 @@
 ]}
 ,	{"enumname": "vr::VROverlayFlags","values": [ 
 	{"name": "VROverlayFlags_NoDashboardTab","value": "8"}
+	,{"name": "VROverlayFlags_Reserved_4","value": "16"}
 	,{"name": "VROverlayFlags_SendVRDiscreteScrollEvents","value": "64"}
 	,{"name": "VROverlayFlags_SendVRTouchpadEvents","value": "128"}
 	,{"name": "VROverlayFlags_ShowTouchPadScrollWheel","value": "256"}
@@ -1239,6 +1276,7 @@
 	,{"name": "VROverlayFlags_EnableClickStabilization","value": "134217728"}
 	,{"name": "VROverlayFlags_MultiCursor","value": "268435456"}
 	,{"name": "VROverlayFlags_NoBackside","value": "536870912"}
+	,{"name": "VROverlayFlags_Reserved_30","value": "1073741824"}
 ]}
 ,	{"enumname": "vr::VRMessageOverlayResponse","values": [ 
 	{"name": "VRMessageOverlayResponse_ButtonPress_0","value": "0"}
@@ -1387,6 +1425,14 @@
 	{"name": "VRDebugError_Success","value": "0"}
 	,{"name": "VRDebugError_BadParameter","value": "1"}
 ]}
+,	{"enumname": "vr::EVRVulkanInstanceRequirementType","values": [ 
+	{"name": "VulkanInstanceRequirementType_Required","value": "0"}
+	,{"name": "VulkanInstanceRequirementType_RequiredIfAvailable","value": "1"}
+]}
+,	{"enumname": "vr::EVRVulkanDeviceRequirementType","values": [ 
+	{"name": "VulkanDeviceRequirementType_Required","value": "0"}
+	,{"name": "VulkanDeviceRequirementType_RequiredIfAvailable","value": "1"}
+]}
 ,	{"enumname": "vr::EPropertyWriteType","values": [ 
 	{"name": "PropertyWrite_Set","value": "0"}
 	,{"name": "PropertyWrite_Erase","value": "1"}
@@ -1519,7 +1565,7 @@
 ,{
 	"constname": "IVRChaperone_Version","consttype": "const char *const", "constval": "IVRChaperone_004"}
 ,{
-	"constname": "IVRChaperoneSetup_Version","consttype": "const char *const", "constval": "IVRChaperoneSetup_006"}
+	"constname": "IVRChaperoneSetup_Version","consttype": "const char *const", "constval": "IVRChaperoneSetup_007"}
 ,{
 	"constname": "IVRCompositor_Version","consttype": "const char *const", "constval": "IVRCompositor_029"}
 ,{
@@ -1531,7 +1577,7 @@
 ,{
 	"constname": "k_unMaxOverlayIntersectionMaskPrimitivesCount","consttype": "const uint32_t", "constval": "32"}
 ,{
-	"constname": "IVROverlay_Version","consttype": "const char *const", "constval": "IVROverlay_028"}
+	"constname": "IVROverlay_Version","consttype": "const char *const", "constval": "IVROverlay_029"}
 ,{
 	"constname": "IVROverlayView_Version","consttype": "const char *const", "constval": "IVROverlayView_003"}
 ,{
@@ -1593,6 +1639,8 @@
 ,{
 	"constname": "k_pch_SteamVR_IPD_Float","consttype": "const char *const", "constval": "ipd"}
 ,{
+	"constname": "k_pch_SteamVR_DominantEye_Int32","consttype": "const char *const", "constval": "dominantEye"}
+,{
 	"constname": "k_pch_SteamVR_Background_String","consttype": "const char *const", "constval": "background"}
 ,{
 	"constname": "k_pch_SteamVR_BackgroundUseDomeProjection_Bool","consttype": "const char *const", "constval": "backgroundUseDomeProjection"}
@@ -1632,6 +1680,26 @@
 	"constname": "k_pch_SteamVR_MotionSmoothing_Bool","consttype": "const char *const", "constval": "motionSmoothing"}
 ,{
 	"constname": "k_pch_SteamVR_MotionSmoothingOverride_Int32","consttype": "const char *const", "constval": "motionSmoothingOverride"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojection_Bool","consttype": "const char *const", "constval": "depthReprojection"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojectionOverride_Int32","consttype": "const char *const", "constval": "depthReprojectionOverride"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojectionMesh_Bool","consttype": "const char *const", "constval": "depthReprojectionMesh"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojectionMeshScale_Float","consttype": "const char *const", "constval": "depthReprojectionMeshScale"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojectionMeshGridResolution_Int32","consttype": "const char *const", "constval": "depthReprojectionMeshGridResolution"}
+,{
+	"constname": "k_pch_SteamVR_DepthReprojectionMeshIgnoreMotionVectors_Bool","consttype": "const char *const", "constval": "depthReprojectionMeshIgnoreMotionVectors"}
+,{
+	"constname": "k_pch_SteamVR_WarpMeshWireframe_Bool","consttype": "const char *const", "constval": "warpMeshWireframe"}
+,{
+	"constname": "k_pch_SteamVR_DisableMotionSmoothingReferenceAlign_Bool","consttype": "const char *const", "constval": "disableMotionSmoothingReferenceAlign"}
+,{
+	"constname": "k_pch_SteamVR_SceneRotationOnlyReprojection_Bool","consttype": "const char *const", "constval": "sceneRotationOnlyReprojection"}
+,{
+	"constname": "k_pch_SteamVR_AppMotionVectors_Bool","consttype": "const char *const", "constval": "appMotionVectors"}
 ,{
 	"constname": "k_pch_SteamVR_FoveatedSharpening_Bool","consttype": "const char *const", "constval": "sharpening"}
 ,{
@@ -1711,6 +1779,10 @@
 ,{
 	"constname": "k_pch_SteamVR_PreferredRefreshRate","consttype": "const char *const", "constval": "preferredRefreshRate"}
 ,{
+	"constname": "k_pch_SteamVR_DefaultPerAppRefreshRate","consttype": "const char *const", "constval": "defaultPerAppRefreshRate"}
+,{
+	"constname": "k_pch_SteamVR_UnifiedPerAppRefreshRateAndThrottling","consttype": "const char *const", "constval": "unifiedPerAppRefreshRateAndThrottling"}
+,{
 	"constname": "k_pch_SteamVR_LastVersionNotice","consttype": "const char *const", "constval": "lastVersionNotice"}
 ,{
 	"constname": "k_pch_SteamVR_LastVersionNoticeDate","consttype": "const char *const", "constval": "lastVersionNoticeDate"}
@@ -1744,6 +1816,16 @@
 	"constname": "k_pch_SteamVR_AllowFallbackMirrorWindowLinux_Bool","consttype": "const char *const", "constval": "allowFallbackMirrorWindowLinux"}
 ,{
 	"constname": "k_pch_SteamVR_DisableKeyboardPrivacy_Bool","consttype": "const char *const", "constval": "disableKeyboardPrivacy"}
+,{
+	"constname": "k_pch_SteamVR_EnvironmentMode_Int","consttype": "const char *const", "constval": "environmentMode"}
+,{
+	"constname": "k_pch_SteamVR_PerformanceProfile_String","consttype": "const char *const", "constval": "performanceProfile"}
+,{
+	"constname": "k_pch_SteamVR_LinuxPipewireForceRouting_Bool","consttype": "const char *const", "constval": "linuxPipewireForceRouting"}
+,{
+	"constname": "k_pch_SteamVR_DisableLinuxWaitForPresent_Bool","consttype": "const char *const", "constval": "disableLinuxWaitForPresent"}
+,{
+	"constname": "k_pch_SteamVR_ForceDisableLinuxVulkanAsync_Bool","consttype": "const char *const", "constval": "forceDisableLinuxVulkanAsync"}
 ,{
 	"constname": "k_pch_OpenXR_Section","consttype": "const char *const", "constval": "openxr"}
 ,{
@@ -1857,6 +1939,10 @@
 ,{
 	"constname": "k_pch_Perf_GpuBusMonitoring_Bool","consttype": "const char *const", "constval": "gpuBusMonitoring"}
 ,{
+	"constname": "k_pch_Perf_DrawPerfCriteriaOverlay_Bool","consttype": "const char *const", "constval": "drawPerfCriteriaOverlay"}
+,{
+	"constname": "k_pch_Perf_DrawPerfCriteriaGameTextures_Int","consttype": "const char *const", "constval": "drawPerfCriteriaGameTextures"}
+,{
 	"constname": "k_pch_CollisionBounds_Section","consttype": "const char *const", "constval": "collisionBounds"}
 ,{
 	"constname": "k_pch_CollisionBounds_Style_Int32","consttype": "const char *const", "constval": "CollisionBoundsStyle"}
@@ -1903,6 +1989,8 @@
 ,{
 	"constname": "k_pch_Camera_RoomViewStyle_Int32","consttype": "const char *const", "constval": "roomViewStyle"}
 ,{
+	"constname": "k_pch_Camera_AllowBubbleInImmersiveApps","consttype": "const char *const", "constval": "AllowBubbleInImmersiveApps"}
+,{
 	"constname": "k_pch_audio_Section","consttype": "const char *const", "constval": "audio"}
 ,{
 	"constname": "k_pch_audio_SetOsDefaultPlaybackDevice_Bool","consttype": "const char *const", "constval": "setOsDefaultPlaybackDevice"}
@@ -1940,6 +2028,12 @@
 	"constname": "k_pch_audio_DualSpeakerAndJackOutput_Bool","consttype": "const char *const", "constval": "dualSpeakerAndJackOutput"}
 ,{
 	"constname": "k_pch_audio_MuteMicMonitor_Bool","consttype": "const char *const", "constval": "muteMicMonitor"}
+,{
+	"constname": "k_pch_audio_SpatializeApp_Bool","consttype": "const char *const", "constval": "enableSpatialize"}
+,{
+	"constname": "k_pch_audio_Spatialize_Bool","consttype": "const char *const", "constval": "enableSpatializeGlobal"}
+,{
+	"constname": "k_pch_audio_SpatializeSurround_Bool","consttype": "const char *const", "constval": "enableSpatializeSurround"}
 ,{
 	"constname": "k_pch_Power_Section","consttype": "const char *const", "constval": "power"}
 ,{
@@ -2019,6 +2113,8 @@
 ,{
 	"constname": "k_pch_App_BlockOculusSDK_Bool","consttype": "const char *const", "constval": "blockOculusSDK"}
 ,{
+	"constname": "k_pch_App_DisableStageRecentering1_0_Bool","consttype": "const char *const", "constval": "disableStageRecentering1_0"}
+,{
 	"constname": "k_pch_Trackers_Section","consttype": "const char *const", "constval": "trackers"}
 ,{
 	"constname": "k_pch_DesktopUI_Section","consttype": "const char *const", "constval": "DesktopUI"}
@@ -2049,6 +2145,8 @@
 ,{
 	"constname": "k_pch_XRRenderModelCache_Section","consttype": "const char *const", "constval": "XRRenderModelUuidCache"}
 ,{
+	"constname": "k_pch_XRStationaryReferenceCache_Section","consttype": "const char *const", "constval": "XRStationaryReferenceCache"}
+,{
 	"constname": "IVRScreenshots_Version","consttype": "const char *const", "constval": "IVRScreenshots_001"}
 ,{
 	"constname": "IVRResources_Version","consttype": "const char *const", "constval": "IVRResources_001"}
@@ -2069,7 +2167,7 @@
 ,{
 	"constname": "k_nActionSetPriorityReservedMin","consttype": "const int32_t", "constval": "33554432"}
 ,{
-	"constname": "IVRInput_Version","consttype": "const char *const", "constval": "IVRInput_011"}
+	"constname": "IVRInput_Version","consttype": "const char *const", "constval": "IVRInput_012"}
 ,{
 	"constname": "k_ulInvalidIOBufferHandle","consttype": "const uint64_t", "constval": "0"}
 ,{
@@ -2081,13 +2179,15 @@
 ,{
 	"constname": "IVRDebug_Version","consttype": "const char *const", "constval": "IVRDebug_001"}
 ,{
-	"constname": "IVRIPCResourceManagerClient_Version","consttype": "const char *", "constval": "IVRIPCResourceManagerClient_003"}
+	"constname": "IVRIPCResourceManagerClient_Version","consttype": "const char *", "constval": "IVRIPCResourceManagerClient_004"}
+,{
+	"constname": "IVRRuntimeInformation_Version","consttype": "const char *const", "constval": "IVRRuntimeInformation_001"}
 ,{
 	"constname": "k_nSteamVRVersionMajor","consttype": "const uint32_t", "constval": "2"}
 ,{
-	"constname": "k_nSteamVRVersionMinor","consttype": "const uint32_t", "constval": "15"}
+	"constname": "k_nSteamVRVersionMinor","consttype": "const uint32_t", "constval": "18"}
 ,{
-	"constname": "k_nSteamVRVersionBuild","consttype": "const uint32_t", "constval": "6"}
+	"constname": "k_nSteamVRVersionBuild","consttype": "const uint32_t", "constval": "4"}
 ,{
 	"constname": "k_ulDisplayRedirectContainer","consttype": "const PropertyContainerHandle_t", "constval": "25769803779"}
 ,{
@@ -2225,7 +2325,9 @@
 { "fieldname": "bValid", "fieldtype": "_Bool"},
 { "fieldname": "bTracked", "fieldtype": "_Bool"},
 { "fieldname": "vGazeOrigin", "fieldtype": "vr::HmdVector3_t"},
-{ "fieldname": "vGazeTarget", "fieldtype": "vr::HmdVector3_t"}]}
+{ "fieldname": "vGazeTarget", "fieldtype": "vr::HmdVector3_t"},
+{ "fieldname": "flEyeOpenness", "fieldtype": "float [2]"},
+{ "fieldname": "bEyeOpennessValid", "fieldtype": "_Bool"}]}
 ,{"struct": "vr::DistortionCoordinates_t","fields": [
 { "fieldname": "rfRed", "fieldtype": "float [2]"},
 { "fieldname": "rfGreen", "fieldtype": "float [2]"},
@@ -2251,7 +2353,7 @@
 { "fieldname": "depth", "fieldtype": "struct vr::VRTextureDepthInfo_t"}]}
 ,{"struct": "vr::VRTextureMotionInfo_t","fields": [
 { "fieldname": "handle", "fieldtype": "void *"},
-{ "fieldname": "mDeltaPose", "fieldtype": "struct vr::HmdMatrix44_t"}]}
+{ "fieldname": "mDeltaPose", "fieldtype": "struct vr::HmdMatrix34_t"}]}
 ,{"struct": "vr::VRTextureWithMotion_t","fields": [
 { "fieldname": "motion", "fieldtype": "struct vr::VRTextureMotionInfo_t"}]}
 ,{"struct": "vr::DmabufPlane_t","fields": [
@@ -2349,7 +2451,10 @@
 ,{"struct": "vr::VREvent_PerformanceTest_t","fields": [
 { "fieldname": "m_nFidelityLevel", "fieldtype": "uint32_t"}]}
 ,{"struct": "vr::VREvent_SeatedZeroPoseReset_t","fields": [
-{ "fieldname": "bResetBySystemMenu", "fieldtype": "_Bool"}]}
+{ "fieldname": "bResetBySystemMenu", "fieldtype": "_Bool"},
+{ "fieldname": "bResetManually", "fieldtype": "_Bool"}]}
+,{"struct": "vr::VREvent_StandingZeroPoseReset_t","fields": [
+{ "fieldname": "bResetManually", "fieldtype": "_Bool"}]}
 ,{"struct": "vr::VREvent_Screenshot_t","fields": [
 { "fieldname": "handle", "fieldtype": "uint32_t"},
 { "fieldname": "type", "fieldtype": "uint32_t"}]}
@@ -2403,6 +2508,9 @@
 { "fieldname": "fVolumeLevel", "fieldtype": "float"}]}
 ,{"struct": "vr::VREvent_AudioMuteControl_t","fields": [
 { "fieldname": "bMute", "fieldtype": "_Bool"}]}
+,{"struct": "vr::VREvent_Capabilities_t","fields": [
+{ "fieldname": "bLocalChanged", "fieldtype": "_Bool"},
+{ "fieldname": "bRemoteChanged", "fieldtype": "_Bool"}]}
 ,{"struct": "vr::(anonymous)","fields": [
 { "fieldname": "reserved", "fieldtype": "struct vr::VREvent_Reserved_t"},
 { "fieldname": "controller", "fieldtype": "struct vr::VREvent_Controller_t"},
@@ -2418,6 +2526,7 @@
 { "fieldname": "performanceTest", "fieldtype": "struct vr::VREvent_PerformanceTest_t"},
 { "fieldname": "touchPadMove", "fieldtype": "struct vr::VREvent_TouchPadMove_t"},
 { "fieldname": "seatedZeroPoseReset", "fieldtype": "struct vr::VREvent_SeatedZeroPoseReset_t"},
+{ "fieldname": "standingZeroPoseReset", "fieldtype": "struct vr::VREvent_StandingZeroPoseReset_t"},
 { "fieldname": "screenshot", "fieldtype": "struct vr::VREvent_Screenshot_t"},
 { "fieldname": "screenshotProgress", "fieldtype": "struct vr::VREvent_ScreenshotProgress_t"},
 { "fieldname": "applicationLaunch", "fieldtype": "struct vr::VREvent_ApplicationLaunch_t"},
@@ -2434,7 +2543,8 @@
 { "fieldname": "showDevTools", "fieldtype": "struct vr::VREvent_ShowDevTools_t"},
 { "fieldname": "hdcpError", "fieldtype": "struct vr::VREvent_HDCPError_t"},
 { "fieldname": "audioVolumeControl", "fieldtype": "struct vr::VREvent_AudioVolumeControl_t"},
-{ "fieldname": "audioMuteControl", "fieldtype": "struct vr::VREvent_AudioMuteControl_t"}]}
+{ "fieldname": "audioMuteControl", "fieldtype": "struct vr::VREvent_AudioMuteControl_t"},
+{ "fieldname": "capabilities", "fieldtype": "struct vr::VREvent_Capabilities_t"}]}
 ,{"struct": "vr::VREvent_t","fields": [
 { "fieldname": "eventType", "fieldtype": "uint32_t"},
 { "fieldname": "trackedDeviceIndex", "fieldtype": "TrackedDeviceIndex_t"},
@@ -2675,7 +2785,8 @@
 { "fieldname": "m_pVRSpatialAnchors", "fieldtype": "class vr::IVRSpatialAnchors *"},
 { "fieldname": "m_pVRDebug", "fieldtype": "class vr::IVRDebug *"},
 { "fieldname": "m_pVRNotifications", "fieldtype": "class vr::IVRNotifications *"},
-{ "fieldname": "m_pVRIPCResourceManagerClient", "fieldtype": "class vr::IVRIPCResourceManagerClient *"}]}
+{ "fieldname": "m_pVRIPCResourceManagerClient", "fieldtype": "class vr::IVRIPCResourceManagerClient *"},
+{ "fieldname": "m_pVRRuntimeInformation", "fieldtype": "class vr::IVRRuntimeInformation *"}]}
 ,{"struct": "vr::PropertyWrite_t","fields": [
 { "fieldname": "prop", "fieldtype": "enum vr::ETrackedDeviceProperty"},
 { "fieldname": "writeType", "fieldtype": "enum vr::EPropertyWriteType"},
@@ -3677,7 +3788,8 @@
 	"methodname": "CommitWorkingCopy",
 	"returntype": "bool",
 	"params": [ 
-{	"paramname": "configFile" ,"paramtype": "vr::EChaperoneConfigFile"}
+{	"paramname": "configFile" ,"paramtype": "vr::EChaperoneConfigFile"},
+{	"paramname": "bSaveSetupStandingUsingStanding" ,"paramtype": "bool"}
 	 ]
 }
 ,{
@@ -3781,6 +3893,14 @@
 }
 ,{
 	"classname": "vr::IVRChaperoneSetup",
+	"methodname": "SetWorkingSetupStandingZeroPoseToRawTrackingPose",
+	"returntype": "void",
+	"params": [ 
+{	"paramname": "pMatSetupStandingZeroPoseToRawTrackingPose" ,"paramtype": "const struct vr::HmdMatrix34_t *"}
+	 ]
+}
+,{
+	"classname": "vr::IVRChaperoneSetup",
 	"methodname": "ReloadFromDisk",
 	"returntype": "void",
 	"params": [ 
@@ -3801,7 +3921,8 @@
 	"returntype": "bool",
 	"params": [ 
 {	"paramname": "pBuffer" ,"out_string": " " ,"paramtype": "char *"},
-{	"paramname": "pnBufferLength" ,"paramtype": "uint32_t *"}
+{	"paramname": "pnBufferLength" ,"paramtype": "uint32_t *"},
+{	"paramname": "bSaveSetupStandingUsingStanding" ,"paramtype": "bool"}
 	 ]
 }
 ,{
@@ -4681,6 +4802,14 @@
 }
 ,{
 	"classname": "vr::IVROverlay",
+	"methodname": "WaitLatchSync",
+	"returntype": "vr::EVROverlayError",
+	"params": [ 
+{	"paramname": "nTimeoutMs" ,"paramtype": "uint32_t"}
+	 ]
+}
+,{
+	"classname": "vr::IVROverlay",
 	"methodname": "PollNextOverlayEvent",
 	"returntype": "bool",
 	"params": [ 
@@ -4862,6 +4991,15 @@
 {	"paramname": "ulOverlayHandle" ,"paramtype": "vr::VROverlayHandle_t"},
 {	"paramname": "pWidth" ,"paramtype": "uint32_t *"},
 {	"paramname": "pHeight" ,"paramtype": "uint32_t *"}
+	 ]
+}
+,{
+	"classname": "vr::IVROverlay",
+	"methodname": "GetOverlayLatchedTexture",
+	"returntype": "vr::EVROverlayError",
+	"params": [ 
+{	"paramname": "ulOverlayHandle" ,"paramtype": "vr::VROverlayHandle_t"},
+{	"paramname": "pSharedHandle" ,"paramtype": "vr::SharedTextureHandle_t *"}
 	 ]
 }
 ,{
@@ -6034,7 +6172,9 @@
 {	"paramname": "nHeight" ,"paramtype": "uint32_t"},
 {	"paramname": "bRenderable" ,"paramtype": "bool"},
 {	"paramname": "bMappable" ,"paramtype": "bool"},
+{	"paramname": "bDepthStencil" ,"paramtype": "bool"},
 {	"paramname": "bComputeAccess" ,"paramtype": "bool"},
+{	"paramname": "bMutable" ,"paramtype": "bool"},
 {	"paramname": "unMipLevels" ,"paramtype": "uint32_t"},
 {	"paramname": "unArrayLayerCount" ,"paramtype": "uint32_t"},
 {	"paramname": "unAdditionalVkCreateFlags" ,"paramtype": "uint32_t"},
@@ -6121,6 +6261,28 @@
 	"classname": "vr::IVRIPCResourceManagerClient",
 	"methodname": "DestructIVRIPCResourceManagerClient",
 	"returntype": "void"
+}
+,{
+	"classname": "vr::IVRRuntimeInformation",
+	"methodname": "GetRequestedVulkanInstanceExtensions",
+	"returntype": "bool",
+	"params": [ 
+{	"paramname": "type" ,"paramtype": "vr::EVRVulkanInstanceRequirementType"},
+{	"paramname": "unBufferSize" ,"paramtype": "uint32_t"},
+{	"paramname": "pchValue" ,"paramtype": "char *"},
+{	"paramname": "unRequiredSize" ,"paramtype": "uint32_t *"}
+	 ]
+}
+,{
+	"classname": "vr::IVRRuntimeInformation",
+	"methodname": "GetRequestedVulkanDeviceExtensions",
+	"returntype": "bool",
+	"params": [ 
+{	"paramname": "type" ,"paramtype": "vr::EVRVulkanDeviceRequirementType"},
+{	"paramname": "unBufferSize" ,"paramtype": "uint32_t"},
+{	"paramname": "pchValue" ,"paramtype": "char *"},
+{	"paramname": "unRequiredSize" ,"paramtype": "uint32_t *"}
+	 ]
 }
 ,{
 	"classname": "vr::IVRProperties",

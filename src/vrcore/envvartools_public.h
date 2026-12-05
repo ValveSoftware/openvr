@@ -3,6 +3,10 @@
 
 #include <string>
 
+#ifdef GetEnvironmentVariable
+#undef GetEnvironmentVariable
+#endif
+
 #ifdef SetEnvironmentVariable
 #undef SetEnvironmentVariable
 #endif

@@ -88,6 +88,7 @@ print("""
 		[FieldOffset(0)] public VREvent_PerformanceTest_t performanceTest;
 		[FieldOffset(0)] public VREvent_TouchPadMove_t touchPadMove;
 		[FieldOffset(0)] public VREvent_SeatedZeroPoseReset_t seatedZeroPoseReset;
+		[FieldOffset(0)] public VREvent_StandingZeroPoseReset_t standingZeroPoseReset;	  
 		[FieldOffset(0)] public VREvent_Screenshot_t screenshot;
 		[FieldOffset(0)] public VREvent_ScreenshotProgress_t screenshotProgress;
 		[FieldOffset(0)] public VREvent_ApplicationLaunch_t applicationLaunch;

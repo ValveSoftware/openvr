@@ -18,10 +18,13 @@ std::string GetEnvironmentVariable( const char *pchVarName )
 #if defined(_WIN32)
 	char rchValue[32767]; // max size for an env var on Windows
 	DWORD cChars = GetEnvironmentVariableA( pchVarName, rchValue, sizeof( rchValue ) );
-	if( cChars == 0 )
+
+	// A zero return means not found, and anything at or past the buffer size means the value
+	// did not fit. The buffer is untouched in both cases, so it must not be read.
+	if( cChars == 0 || cChars >= sizeof( rchValue ) )
 		return "";
 	else
-		return rchValue;
+		return std::string( rchValue, cChars );
 #elif defined(POSIX)
 	char *pchValue = getenv( pchVarName );
 	if( pchValue )
@@ -62,7 +65,7 @@ bool GetEnvironmentVariableAsBool( const char *pchVarName, bool bDefault )
 		}
 	}
 
-	if ( std::isdigit( sValue.at(0) ) )
+	if ( std::isdigit( ( unsigned char ) sValue.at( 0 ) ) )
 	{
 		return atoi( sValue.c_str() ) != 0;
 	}

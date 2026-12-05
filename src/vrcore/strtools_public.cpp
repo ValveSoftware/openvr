@@ -227,6 +227,9 @@ std::string DefaultACPtoUTF8( const char *pszStr )
 // --------------------------------------------------------------------
 void strcpy_safe( char *pchBuffer, size_t unBufferSizeBytes, const char *pchSource )
 {
+	if ( unBufferSizeBytes == 0 )
+		return;
+
 	strncpy( pchBuffer, pchSource, unBufferSizeBytes - 1 );
 	pchBuffer[unBufferSizeBytes - 1] = '\0';
 }
@@ -240,7 +243,7 @@ std::string StringToUpper( const std::string & sString )
 	sOut.reserve( sString.size() + 1 );
 	for( std::string::const_iterator i = sString.begin(); i != sString.end(); i++ )
 	{
-		sOut.push_back( (char)toupper( *i ) );
+		sOut.push_back( ( char )toupper( ( unsigned char )*i ) );
 	}
 
 	return sOut;
@@ -256,7 +259,7 @@ std::string StringToLower( const std::string & sString )
 	sOut.reserve( sString.size() + 1 );
 	for( std::string::const_iterator i = sString.begin(); i != sString.end(); i++ )
 	{
-		sOut.push_back( (char)tolower( *i ) );
+		sOut.push_back( ( char )tolower( ( unsigned char )*i ) );
 	}
 
 	return sOut;
@@ -299,6 +302,12 @@ std::string Uint64ToString( uint64_t ulValue )
 uint64_t StringToUint64( const std::string & sValue )
 {
 	return strtoull( sValue.c_str(), NULL, 0 );
+}
+
+/** returns an int64_t from a string */
+int64_t StringToInt64( const std::string & sValue )
+{
+	return strtoll( sValue.c_str(), NULL, 0 );
 }
 
 //-----------------------------------------------------------------------------
@@ -354,6 +363,9 @@ void V_URLEncodeInternal( char *pchDest, int nDestLen, const char *pchSource, in
 {
 	//AssertMsg( nDestLen > 3*nSourceLen, "Target buffer for V_URLEncode should be 3x source length, plus one for terminating null\n" );
 	
+	if ( nDestLen <= 0 )
+		return;
+
 	int iDestPos = 0;
 	for ( int i=0; i < nSourceLen; ++i )
 	{
@@ -533,15 +545,16 @@ void V_StripExtension( std::string &in )
 {
 	// Find the last dot. If it's followed by a dot or a slash, then it's part of a 
 	// directory specifier like ../../somedir/./blah.
-	std::string::size_type test = in.rfind( '.' );
-	if ( test != std::string::npos )
+	std::string::size_type nDot = in.rfind( '.' );
+	if ( nDot == std::string::npos )
+		return;
+
+	// A dot ahead of the last slash belongs to a directory, as in ".\blah" or
+	// "c:\my@email.com\abc\def\geh", which would otherwise strip to "" and "c:\my@email".
+	std::string::size_type nSlash = in.find_last_of( "\\/" );
+	if ( nSlash == std::string::npos || nSlash < nDot )
 	{
-		// This handles things like ".\blah" or "c:\my@email.com\abc\def\geh"
-		// Which would otherwise wind up with "" and "c:\my@email", respectively.
-		if ( in.rfind( '\\' ) < test && in.rfind( '/' ) < test )
-		{
-			in.resize( test );
-		}
+		in.resize( nDot );
 	}
 }
 
@@ -657,14 +670,34 @@ std::string TrimTrailingWhitespace( const std::string& in )
 {
 	// trim string at the point where a non-whitespace character occurs -- often at the end of the string
 	size_t endpos = in.find_last_not_of( " \t\n\r" );
-	if ( std::string::npos != endpos )
+	if ( std::string::npos == endpos )
 	{
-		return in.substr( 0, endpos + 1 );
+		return "";
 	}
-	else
+	
+	return in.substr( 0, endpos + 1 );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Trims trailing CR, LF, Tab, and Space characters, and leading Space characters
+//-----------------------------------------------------------------------------
+std::string TrimWhitespace( const std::string &in )
+{
+	// trim trailing whitespace
+	size_t endpos = in.find_last_not_of( " \t\n\r" );
+	if ( std::string::npos == endpos )
 	{
-		return in;
+		return "";
 	}
+
+	// trim leading spaces only
+	size_t startpos = in.find_first_not_of( " " );
+	if ( std::string::npos == startpos )
+	{
+		return "";
+	}
+
+	return in.substr( startpos, endpos - startpos + 1 );
 }
 
 /** Returns an IP address as a string */
