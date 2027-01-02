@@ -3536,6 +3536,9 @@ struct VR_IVRBlockQueue_FnTable
 #if 0
 // Global entry points
 S_API intptr_t VR_InitInternal( EVRInitError *peError, EVRApplicationType eType );
+S_API uint32_t VR_InitInternal2( EVRInitError *peError, EVRApplicationType eApplicationType, const char *pStartupInfo );
+S_API bool VR_IsInterfaceVersionValid( const char *pchInterfaceVersion );
+S_API uint32_t VR_GetInitToken();
 S_API void VR_ShutdownInternal();
 S_API bool VR_IsHmdPresent();
 S_API intptr_t VR_GetGenericInterface( const char *pchInterfaceVersion, EVRInitError *peError );
